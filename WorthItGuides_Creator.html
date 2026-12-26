@@ -1,5 +1,12 @@
-<!-- DalaGG Studios / WorthIt Guides Creator — Squarespace Code Block -->
-<!-- Paste this entire file into one Squarespace HTML Code Block. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorthIt Guides Creator | DalaGG Studios</title>
+<style>body{margin:0;background:#0b1019}#wg-creator{min-height:100vh}</style>
+</head>
+<body>
 <div id="wg-creator">
 <style>
 #wg-creator{color-scheme:dark;--bg:#0b1019;--panel:#171f2e;--panel2:#111928;--line:#34445b;--txt:#ecf2fa;--muted:#a4b4ca;--gold:#f3c94d;--aqua:#58e2d5;--red:#ed8b91}
@@ -94,8 +101,8 @@
 </section>
 <section class="panel">
 <h2>Save your work</h2>
-<div class="row"><button id="saveProject">Save editable project (.json)</button><button id="loadProject">Open project</button><input type="file" id="projectFile" accept=".json,application/json" class="hidden"></div>
-<p class="hint">JSON is for editing your project later. The in-game import package is generated separately.</p>
+<div class="row"><button id="saveProject">Save editable project (.json)</button><button id="loadProject">Open project</button><button id="startAgain" class="danger">Start again</button><input type="file" id="projectFile" accept=".json,application/json" class="hidden"></div>
+<p class="hint">Your work is kept in this browser as you type, so a refresh won't lose it. Save the project file too if you want a backup, or want to carry on using another computer.</p>
 </section>
 </div>
 <div class="stack">
@@ -149,7 +156,13 @@ else {field(fields,'Zone map ID',b.zone,v=>{b.zone=v;refresh()},false,'83');fiel
 card.append(fields);root.append(card)});if(!guide.blocks.length)root.append(el('p','hint','Your guide is empty. Add a heading, instructions or a waypoint above.'))}
 function render(){renderTabs();renderBlocks();refresh()}
 function previewLine(root,type,text){const d=el('div',type,text);root.append(d)}
-function refresh(){const root=$('preview');root.replaceChildren();const g=current();if(!g)return;previewLine(root,'page-title',g.title||'Untitled Guide');previewLine(root,'category','Category: '+($('category').value.trim()||'General'));
+const KEEP='worthit-guides-creator-autosave';
+function projectData(){return {format:'worthit-player-project-v1',category:$('category').value,guides:guides.map(g=>({title:g.title,blocks:g.blocks.map(({id,...rest})=>rest)}))}}
+function readProject(data){if(!data||!Array.isArray(data.guides)||!data.guides.length)throw Error('Invalid project file.');return data.guides.map(g=>({id:++serial,title:String(g.title||''),blocks:(Array.isArray(g.blocks)?g.blocks:[]).filter(b=>kinds.includes(b.type)).map(b=>({...createBlock(b.type),...b,id:++serial}))}))}
+function keep(){try{localStorage.setItem(KEEP,JSON.stringify(projectData()))}catch(e){}}
+function restore(){try{const raw=localStorage.getItem(KEEP);if(!raw)return false;const data=JSON.parse(raw);guides=readProject(data);$('category').value=String(data.category||'General');active=0;return true}catch(e){return false}}
+function starter(){guides=[createGuide('My First Guide')];guides[0].blocks=[{...createBlock('header'),value:'Getting Started'},{...createBlock('text'),value:'Write your guide here. Add waypoints, items and more!'}];active=0}
+function refresh(){keep();const root=$('preview');root.replaceChildren();const g=current();if(!g)return;previewLine(root,'page-title',g.title||'Untitled Guide');previewLine(root,'category','Category: '+($('category').value.trim()||'General'));
 if(!g.blocks.length)previewLine(root,'empty','Add blocks to preview your guide.');
 g.blocks.forEach(b=>{if(b.type==='text'){const lines=b.value.split(/\r?\n/);lines.forEach(line=>previewLine(root,'text',line||' '))}
 else if(b.type==='way'||b.type==='waylist')previewLine(root,'way',(b.value||'Waypoint')+' · '+b.zone+' · '+b.coords);
@@ -163,8 +176,8 @@ function contentFor(g){const lines=[];for(const b of g.blocks){if(b.type==='text
 else if(b.type==='title'||b.type==='header')lines.push('<'+b.type+'|'+safeTag(b.value)+'>');
 else if(b.type==='item'){const id=safeText(b.value);if(!/^\d+$/.test(id))throw Error('Item ID in "'+g.title+'" must be numeric.');lines.push('<item|'+id+'>')}
 else{const zone=safeText(b.zone);if(!/^\d+$/.test(zone))throw Error('Waypoint zone in "'+g.title+'" must be a numeric WoW map ID.');let coords;
-if(b.type==='way'){coords=validCoords(b.coords);if(!coords)throw Error('Waypoint in "'+g.title+'" needs valid X Y coordinates (0–100).')}
-else{const points=b.coords.split(';').map(x=>validCoords(x));if(!points.length||points.some(x=>!x))throw Error('Route in "'+g.title+'" needs X Y; X Y coordinates (0–100).');coords=points.join('; ')}
+if(b.type==='way'){coords=validCoords(b.coords);if(!coords)throw Error('Waypoint in "'+g.title+'" needs valid X Y coordinates (0 to 100).')}
+else{const points=b.coords.split(';').map(x=>validCoords(x));if(!points.length||points.some(x=>!x))throw Error('Route in "'+g.title+'" needs X Y; X Y coordinates (0 to 100).');coords=points.join('; ')}
 lines.push('<'+b.type+'|'+zone+'|'+coords+'|'+safeTag(b.value)+'>')}
 }return lines.join('\n')}
 function packageText(){const cat=$('category').value.trim()||'General';if(!guides.length)throw Error('Add at least one guide.');const lines=['WITGUIDES_EXPORT_V1','CATEGORY:'+base64Encode(cat)];for(const g of guides){if(!g.title.trim())throw Error('Every guide needs a title.');const content=contentFor(g);if(!content.trim())throw Error('Guide "'+g.title+'" has no content.');lines.push('GUIDE:'+base64Encode(g.title.trim())+':'+base64Encode(content))}lines.push('CATEGORY_END');return lines.join('\n')}
@@ -186,11 +199,14 @@ $('category').addEventListener('input',refresh);
 $('generate').addEventListener('click',generate);
 $('copy').addEventListener('click',async()=>{const t=generate();if(!t)return;try{await navigator.clipboard.writeText(t);status('Copied! Paste the full package into My Guides in-game.')}catch(e){$('output').focus();$('output').select();status('Clipboard access blocked. Press Ctrl+C to copy the selected text.',true)}});
 $('download').addEventListener('click',()=>{const t=generate();if(t)download(t,filename($('category').value)+'_WorthItGuides.txt','text/plain;charset=utf-8')});
-$('saveProject').addEventListener('click',()=>download(JSON.stringify({format:'worthit-player-project-v1',category:$('category').value,guides:guides.map(g=>({title:g.title,blocks:g.blocks.map(({id,...rest})=>rest)}))},null,2),'WorthItGuides_Project.json','application/json'));
+$('saveProject').addEventListener('click',()=>download(JSON.stringify(projectData(),null,2),'WorthItGuides_Project.json','application/json'));
 $('loadProject').addEventListener('click',()=>$('projectFile').click());
-$('projectFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.guides)||!data.guides.length)throw Error('Invalid project file.');const next=data.guides.map(g=>({id:++serial,title:String(g.title||''),blocks:(Array.isArray(g.blocks)?g.blocks:[]).filter(b=>kinds.includes(b.type)).map(b=>({...createBlock(b.type),...b,id:++serial}))}));$('category').value=String(data.category||'General');guides=next;active=0;render();status('Project loaded.')}catch(err){status('Could not load project: '+err.message,true)}e.target.value=''});
+$('projectFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());const next=readProject(data);$('category').value=String(data.category||'General');guides=next;active=0;render();status('Project loaded.')}catch(err){status('Could not load project: '+err.message,true)}e.target.value=''});
 $('importPackage').addEventListener('click',()=>{try{openPackage($('importInput').value)}catch(e){status('Could not open package: '+e.message,true)}});
-guides=[createGuide('My First Guide')];guides[0].blocks=[{...createBlock('header'),value:'Getting Started'},{...createBlock('text'),value:'Write your guide here. Add waypoints, items and more!'}];render();
+$('startAgain').addEventListener('click',()=>{if(!confirm('Clear everything here and start a new guide?'))return;starter();$('category').value='My Adventures';$('output').value='';render();status('Started a fresh guide.')});
+const back=restore();if(!back)starter();render();if(back)status('Welcome back. Your last guide is still here.');
 })();
 
 </script>
+</body>
+</html>

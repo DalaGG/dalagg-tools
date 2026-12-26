@@ -54,13 +54,14 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:20px;color:v
                 <option value="2">The Burning Crusade</option>
                 <option value="3">Wrath of the Lich King</option>
                 <option value="4">Cataclysm</option>
-                <option value="5">Mist of Pandaria</option>
+                <option value="5">Mists of Pandaria</option>
                 <option value="6">Warlords of Draenor</option>
                 <option value="7">Legion</option>
                 <option value="8">Battle for Azeroth</option>
                 <option value="9">Shadowlands</option>
                 <option value="10">Dragonflight</option>
                 <option value="11">The War Within</option>
+                <option value="12">Midnight</option>
                 <option value="100">WoW Forever</option>
             </select></div>
 <div><label for="farm-activity">Farming activity</label><select id="farm-activity" name="activities" class="activities">
@@ -82,7 +83,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:20px;color:v
 <div class="help"><strong>WoW Forever support</strong><br>Forever uses <code>core.Content.Forever</code> (ID 100). Select <strong>WoW Forever</strong> for Forever farm exports. The generated Lua can be added to the appropriate <code>WIT/Data/forever/Results/Farms/</code> file. Do not merge farms from different game versions.</div>
 <div class="actions"><input class="update primary" type="button" value="Merge and generate Lua"></div><div class="status" role="status" aria-live="polite"></div></section>
 <section class="panel full"><div class="panel-head"><h2>Generated Lua</h2><span class="step">04</span></div><p class="output-hint">The combined farm data appears below after you generate it. Copy it into the appropriate WorthIt data file.</p><div class="actions"><input class="clipboard" type="button" value="Copy Lua to clipboard"></div><div class="result" aria-label="Generated Lua output"></div></section>
-</div><footer>WorthIt · DalaGG Studios — Merge tool. Your exports are processed in your browser; this page does not upload them to a server.</footer>
+</div><footer>WorthIt · DalaGG Studios. Merge tool. Your exports are processed in your browser; this page does not upload them to a server.</footer>
 </main>
     <script>
 
@@ -252,7 +253,11 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:20px;color:v
 
                 $('.idField').val(id);
                 // Old exports may contain a numeric Content value; addon Lua can use the symbolic constant.
-                $('.content').val(content === 'core.Content.Forever' ? '100' : (content || '1'));
+                var contentValue = content === 'core.Content.Forever' ? '100' : (content || '1');
+                $('.content').val(contentValue);
+                if (!$('.content').val()) {
+                    throw new Error('This farm is from an expansion this tool does not know yet (number ' + contentValue + ').');
+                }
                 $('.activities').val(activity || 1);
             }
 
@@ -347,7 +352,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:20px;color:v
                     updateButton.prop('disabled', false);
                     status('Decoded successfully. Check the Farm Id, Expansion and Activity, then merge.', true);
                 } catch (error) {
-                    status(error.message || 'Unable to decode farm exports.');
+                    status(/atob|decode/.test(error.message || '') ? 'That does not look like a WorthIt farm export. Copy the whole string from the addon and try again.' : (error.message || 'Unable to decode farm exports.'));
                 }
             });
 
@@ -370,6 +375,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:20px;color:v
             });
 
             updateButton.click(function () {
+              try {
                 status('');
                 var newId = $('.idField').val().trim();
                 if (!newId) {
@@ -442,12 +448,18 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:20px;color:v
 
                 r += '<br>'
 
-                result = result.replace(results, r);
+                result = result.replace(results, function () { return r; });
 
-                resultBox.html(result);
+                resultBox.text(result.replace(/<br[^>]*>/g, '\n'));
 
                 clipboardButton.prop('disabled', false);
                 status('Merged Lua generated. Review the output before adding it to WorthIt.', true);
+              } catch (error) {
+                result = '';
+                resultBox.empty();
+                clipboardButton.prop('disabled', true);
+                status('Could not merge these farms. Check that both are complete WorthIt farm exports.');
+              }
             });
         });
     </script>

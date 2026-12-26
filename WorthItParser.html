@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WorthIt — Farm Data Parser</title>
+<title>WorthIt Farm Parser | DalaGG Studios</title>
 <script src="https://cdn.jsdelivr.net/npm/js-base64@3.7.7/base64.min.js"></script>
 <script src="https://code.jquery.com/jquery-2.2.4.js" integrity="sha256-iT6Q9iMJYuQiMWNd9lDyBUStIq/8PuOW33aOqmvFpqI=" crossorigin="anonymous"></script>
 <style>
@@ -81,7 +81,7 @@ button:disabled { opacity:.4;cursor:not-allowed; }
 <option value="2">The Burning Crusade</option>
 <option value="3">Wrath of the Lich King</option>
 <option value="4">Cataclysm</option>
-<option value="5">Mist of Pandaria</option>
+<option value="5">Mists of Pandaria</option>
 <option value="6">Warlords of Draenor</option>
 <option value="7">Legion</option>
 <option value="8">Battle for Azeroth</option>
@@ -284,12 +284,13 @@ $(document).ready(function () {
             if (content === '100') content = 'core.Content.Forever';
             $('.idField').val(id);
             $('.content').val(content || '1');
+            if (!$('.content').val()) throw new Error('This farm is from an expansion this tool does not know yet (number ' + content + ').');
             $('.activities').val(activity || '1');
             resultBox.text(visible(importString));
             resetOutput();
             updateButton.prop('disabled',false);
             setStatus('Farm decoded. Review the settings and generate Lua.', 'ok');
-        } catch(e) { resetOutput(); updateButton.prop('disabled',true); setStatus('Decode failed: ' + e.message, 'error'); }
+        } catch(e) { resetOutput(); updateButton.prop('disabled',true); setStatus(/atob/.test(e.message) ? 'That does not look like a WorthIt farm export. Copy the whole string from the addon and try again.' : e.message, 'error'); }
     });
     updateButton.click(function () {
         try {
