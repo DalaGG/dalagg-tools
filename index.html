@@ -1,33 +1,116 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#0e1b2c" name="theme-color"/>
-<meta content="Free browser-based tools for WorthIt addons from DalaGG Studios." name="description"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1b2c">
+<meta name="description" content="Free browser tools for the WorthIt addons from DalaGG Studios. Make in-game guides and turn your recorded farms into addon code.">
 <title>WorthIt Web Tools | DalaGG Studios</title>
 <style>
-:root{color-scheme:dark;--bg:#0e1b2c;--surface:#172a41;--surface2:#1d334d;--line:#34506b;--gold:#ffcc48;--teal:#39e6e0;--text:#f7f9ff;--muted:#b9cde8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 3%,#183b4d 0,transparent 34%),radial-gradient(ellipse at 2% 50%,#162c49 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.6 Arial,Helvetica,sans-serif;min-height:100vh}a{color:inherit} .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{border-bottom:1px solid #ffffff18;background:#0c1929bd;backdrop-filter:blur(12px)}.nav{min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{text-decoration:none;display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px;font-size:20px}.brand-mark{width:40px;height:40px;display:grid;place-items:center;border:1px solid #e9b83b70;border-radius:12px;background:linear-gradient(145deg,#3b3840,#16293c);color:var(--gold);font-family:Georgia,serif;font-size:25px}.brand span span{color:var(--gold)}.nav-right{color:var(--muted);font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
-main{padding:78px 0 90px}.eyebrow{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase}.hero{max-width:840px}.hero h1{font-family:Georgia,serif;font-size:clamp(44px,7vw,76px);line-height:1.08;letter-spacing:-1.8px;color:var(--gold);margin:15px 0 22px}.hero h1 em{font-style:normal;color:#fff}.hero p{max-width:700px;color:var(--muted);font-size:clamp(17px,2.1vw,20px);margin:0}.rule{height:1px;background:linear-gradient(90deg,#56718b,transparent);margin:48px 0 38px}
-.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:20px}.section-heading h2{font-size:28px;line-height:1.2;margin:8px 0 0;color:var(--gold)}.section-heading p{margin:0;color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{border:1px solid var(--line);border-radius:18px;padding:32px;background:linear-gradient(150deg,#203750,#142438);position:relative;overflow:hidden;min-height:335px;display:flex;flex-direction:column;box-shadow:0 15px 40px #00000019}.card:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-95px;top:-100px;background:radial-gradient(circle,#39e6e016,transparent 70%);pointer-events:none}.card-icon{width:60px;height:60px;display:grid;place-items:center;border-radius:15px;background:#0d2032;border:1px solid #45657e;color:var(--gold);font-size:27px;font-weight:900;margin-bottom:22px}.card h3{color:var(--gold);font-size:26px;line-height:1.2;margin:0 0 13px}.card p{color:var(--muted);margin:0 0 25px;flex:1}.card-footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.status{display:inline-flex;align-items:center;gap:8px;color:#d6e5f4;border:1px solid #4c6279;background:#0d1e30;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700}.status:before{content:"";width:7px;height:7px;background:var(--teal);border-radius:50%}.tag{font-size:11px;color:var(--teal);font-weight:900;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:12px}
-.note{margin-top:25px;border:1px solid #2e4c62;background:#12283b;border-radius:13px;padding:20px 24px;color:var(--muted);font-size:14px}.note strong{color:#fff}footer{border-top:1px solid #ffffff1a;padding:25px 0 35px;color:#9fb5cd;font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}footer strong{color:var(--gold)}
-@media(max-width:720px){main{padding:52px 0 60px}.grid{grid-template-columns:1fr}.card{min-height:300px;padding:26px}.nav-right{display:none}.rule{margin:34px 0}.wrap{width:min(1120px,calc(100% - 28px))}}
-
-.tool-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--gold);color:#101820;text-decoration:none;font-weight:900;font-size:14px;padding:12px 18px;border-radius:9px;transition:transform .15s,filter .15s}.tool-link:hover{filter:brightness(1.1);transform:translateY(-2px)}.tool-link:focus-visible{outline:3px solid var(--teal);outline-offset:3px}.tool-link .arrow{font-size:18px}.card:focus-within{border-color:var(--teal)}.card .mini{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.6px;margin-top:14px}.card-icon{font-family:Arial,sans-serif}.note a{color:var(--teal)}
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Titan+One&display=swap');
+/* DalaGG Studios shared look. The same block sits at the top of all five pages.
+   Everything is locked inside #dgg, so it cannot touch the rest of Squarespace. No JavaScript. */
+#dgg,#dgg *{box-sizing:border-box}
+#dgg{--navy:#0e1b2c;--room:#1c3a5a;--card:#27507a;--gold:#ffcc48;--teal:#39e6e0;--brick:#74330f;--void:#36205f;--soft:#dbe8f7;max-width:1120px;margin:0 auto;color:#fff;font-family:Nunito,Verdana,Arial,sans-serif;font-size:18px;font-weight:500;line-height:1.55;text-align:left}
+#dgg img{max-width:none}
+#dgg a{text-decoration:none!important}
+#dgg h1,#dgg h2,#dgg h3{font-family:'Titan One','Arial Black',Arial,sans-serif!important;font-weight:400!important;text-transform:none!important;letter-spacing:.3px!important;color:#fff!important;margin:0!important;text-wrap:balance}
+#dgg h1,#dgg h2{-webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:0 5px 0 #000}
+#dgg h1{font-size:clamp(33px,5vw,54px)!important;line-height:1.14!important}
+#dgg h2{font-size:clamp(28px,3.9vw,42px)!important;line-height:1.16!important}
+#dgg h3{font-size:23px!important;line-height:1.22!important}
+#dgg p{font-family:inherit!important;font-size:18px!important;line-height:1.55!important;letter-spacing:0!important;color:var(--soft)!important;margin:14px 0 0!important;max-width:58ch}
+#dgg p.small{font-size:15px!important}
+#dgg p b{color:#fff}
+#dgg .edge{border:4px solid #000;border-radius:24px 18px 27px 17px/18px 26px 17px 24px}
+/* top bar */
+#dgg .bar{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--room);padding:9px 16px 9px 14px;margin-bottom:20px;position:relative;z-index:20}
+#dgg .bar>a img{display:block;height:62px;width:auto}
+#dgg .links{display:flex;align-items:center;gap:4px}
+#dgg .links a,#dgg .drop a{color:#fff!important;font-weight:800;font-size:17px;padding:9px 13px;border-radius:11px}
+#dgg .links a:hover,#dgg .drop a:hover{background:#000;color:#fff!important}
+#dgg .links a[aria-current],#dgg .drop a[aria-current]{background:var(--navy);color:var(--teal)!important}
+#dgg .links a.btn{margin-left:8px;color:#111!important;font-size:16px;padding:9px 15px}
+#dgg .links a.btn:hover{background:#ffdf85}
+#dgg details{display:none;position:relative}
+#dgg summary{list-style:none;cursor:pointer;background:var(--gold);color:#111;border:3px solid #000;border-radius:13px;padding:9px 16px;font-family:'Titan One','Arial Black',sans-serif;font-size:17px}
+#dgg summary::-webkit-details-marker{display:none}
+#dgg .drop{position:absolute;right:0;top:calc(100% + 10px);width:220px;background:var(--room);padding:9px;display:grid;gap:3px}
+#dgg .drop a{padding:12px 14px}
+#dgg .drop a.btn{color:#111!important;margin-top:4px}
+/* rooms, cards and buttons */
+#dgg .room{background:var(--room);padding:clamp(22px,4.4vw,48px);margin-bottom:20px;position:relative}
+#dgg .brick{background-color:var(--brick)}
+#dgg .brick{background-image:linear-gradient(#0000002e 4px,transparent 4px)}
+#dgg .void{background:var(--void)}
+#dgg .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,44px);align-items:center}
+#dgg .two.wide{grid-template-columns:1.25fr 1fr}
+#dgg .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+#dgg .grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#dgg .card{background:var(--card);padding:22px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+#dgg .card p{font-size:17px!important}
+#dgg .card .row{margin-top:auto;padding-top:18px}
+#dgg .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+#dgg .btn{display:inline-block;background:var(--gold);color:#111!important;border:3px solid #000;border-radius:14px 11px 15px 10px/11px 15px 10px 14px;box-shadow:0 5px 0 #000;font-family:Nunito,Arial,sans-serif;font-weight:800;font-size:17px;line-height:1.3;padding:11px 19px;text-align:center;transition:transform .1s,box-shadow .1s}
+#dgg .btn.alt{background:#fff}
+#dgg .btn:hover{background:#ffdf85}
+#dgg .btn.alt:hover{background:var(--teal)}
+#dgg .btn:active{transform:translateY(5px);box-shadow:0 0 0 #000}
+#dgg a:focus-visible,#dgg summary:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+#dgg .tag{display:inline-block;background:var(--teal);color:#06222a;border:3px solid #000;border-radius:11px;font-weight:800;font-size:15px;line-height:1.3;padding:3px 11px;margin-bottom:14px}
+#dgg .tag.gold{background:var(--gold)}
+#dgg .pic{display:block;width:100%!important;height:auto;background:#000}
+#dgg .icon{width:84px;height:84px;object-fit:contain;display:block;margin-bottom:14px}
+#dgg .iconbig{display:block;width:100%!important;max-width:300px;height:auto;margin:0 auto}
+/* Terry, cropped out of the big empty picture he lives in */
+#dgg .terry{position:relative;overflow:hidden;aspect-ratio:240/280}
+#dgg .terry img{position:absolute;width:416.7%!important;height:auto;left:-164.6%;top:-81.4%}
+#dgg .points{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px}
+#dgg .points li{position:relative;padding-left:28px;color:var(--soft);font-size:18px;line-height:1.5;margin:0}
+#dgg .points li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;background:var(--gold);border:3px solid #000;border-radius:5px;transform:rotate(12deg)}
+#dgg .points b{color:#fff}
+#dgg .foot{background:var(--navy);padding:26px clamp(20px,4vw,34px);display:flex;flex-wrap:wrap;gap:20px 34px;align-items:center;justify-content:space-between}
+#dgg .foot img{display:block;height:84px;width:auto}
+#dgg .foot div{display:flex;flex-wrap:wrap;gap:8px 20px;max-width:620px}
+#dgg .foot div a{color:#fff!important;font-weight:800;font-size:16px}
+#dgg .foot div a:hover{color:var(--teal)!important}
+#dgg .foot p{flex-basis:100%;max-width:none;font-size:15px!important;margin:0!important}
+@media(max-width:860px){#dgg .links{display:none}#dgg details{display:block}#dgg .bar>a img{height:54px}#dgg .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#dgg .two,#dgg .two.wide,#dgg .grid.g2{grid-template-columns:1fr}#dgg h1,#dgg h2{-webkit-text-stroke-width:6px}#dgg .row .btn{flex:1 1 200px}}
+@media(max-width:540px){#dgg .grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#dgg *{animation:none!important;transition:none!important}}
+body{margin:0;padding:20px 14px 30px;background:#0e1b2c}
+#dgg .tools .card{background:var(--navy)}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a aria-label="DalaGG Studios Tools home" class="brand" href="./"><span class="brand-mark">D</span><span>DalaGG <span>Studios</span></span></a><div class="nav-right">WorthIt · Web Tools</div></div></header>
-<main class="wrap">
-<section class="hero"><div class="eyebrow">DalaGG Studios / WorthIt ecosystem</div><h1>Better tools.<br/><em>Better adventures.</em></h1><p>Create, organise, merge and process WorthIt content with our free browser-based tools. Everything in one place, built for the World of Warcraft community.</p></section>
-<div class="rule"></div>
-<section aria-labelledby="tools-title"><div class="section-heading"><div><div class="eyebrow">Explore the toolkit</div><h2 id="tools-title">Our web tools</h2></div><p>Four browser tools · Direct links</p></div>
-<div class="grid"><article class="card"><div aria-hidden="true" class="card-icon">✎</div><div class="tag">Guide creation</div><h3>WorthIt Guides Creator</h3><p>Build structured guides with steps and waypoints, then export your content for WorthIt Guides.</p><div class="card-footer"><a aria-label="Open Guides Creator" class="tool-link" href="./WorthItGuides_Creator.html">Open Guides Creator <span aria-hidden="true" class="arrow">↗</span></a></div></article><article class="card"><div aria-hidden="true" class="card-icon">⇄</div><div class="tag">Guide management</div><h3>WorthIt Merge</h3><p>Bring WorthIt guide content together using our browser-based merging utility.</p><div class="card-footer"><a aria-label="Open WorthIt Merge" class="tool-link" href="./WorthItMerge.html">Open WorthIt Merge <span aria-hidden="true" class="arrow">↗</span></a></div></article><article class="card"><div aria-hidden="true" class="card-icon">⌘</div><div class="tag">Guide utilities</div><h3>WorthIt Guides Parser</h3><p>Access the dedicated parser utility for WorthIt Guides content.</p><div class="card-footer"><a aria-label="Open Guides Parser" class="tool-link" href="./WorthItGuidesParser.html">Open Guides Parser <span aria-hidden="true" class="arrow">↗</span></a></div></article><article class="card"><div aria-hidden="true" class="card-icon">⚙</div><div class="tag">WorthIt utilities</div><h3>WorthIt Parser</h3><p>Access the dedicated parser utility for WorthIt addon content.</p><div class="card-footer"><a aria-label="Open WorthIt Parser" class="tool-link" href="./WorthItParser.html">Open WorthIt Parser <span aria-hidden="true" class="arrow">↗</span></a></div></article></div></section>
-<div class="note"><strong>All four tools are linked.</strong> Choose a tool above to open it. If you have just uploaded a new version, GitHub Pages may take a minute or two to deploy the changes.</div>
+<div id="dgg">
+<nav class="bar edge" aria-label="Main menu">
+<a href="https://dalaggstudios.com/studio-home"><img src="https://images.squarespace-cdn.com/content/5c0baf375417fc1b4ef0adb2/e33b75ce-b563-471e-ac47-857b3c953771/DalaGG+Studios+Cartoon+Wordmark.png?format=500w" alt="DalaGG Studios, main site"></a>
+<div class="links"><a href="https://dalaggstudios.com/studio-home">Home</a><a href="https://dalaggstudios.com/our-games">Games</a><a href="https://dalaggstudios.com/our-books">Books</a><a href="https://dalaggstudios.com/wow-addons">Addons</a><a href="https://www.youtube.com/@DalaGG" target="_blank" rel="noopener noreferrer">YouTube</a><a class="btn" href="https://www.patreon.com/dalagg" target="_blank" rel="noopener noreferrer">Support us</a></div>
+<details><summary>Menu</summary><div class="drop edge"><a href="https://dalaggstudios.com/studio-home">Home</a><a href="https://dalaggstudios.com/our-games">Games</a><a href="https://dalaggstudios.com/our-books">Books</a><a href="https://dalaggstudios.com/wow-addons">Addons</a><a href="https://www.youtube.com/@DalaGG" target="_blank" rel="noopener noreferrer">YouTube</a><a class="btn" href="https://www.patreon.com/dalagg" target="_blank" rel="noopener noreferrer">Support us</a></div></details>
+</nav>
+<main>
+<section class="room edge"><h1>WorthIt web tools</h1>
+<p>Four free tools for the WorthIt addons. They run in your browser, and there's nothing to install.</p></section>
+<section class="room edge"><div class="two wide"><div><span class="tag gold">For everyone</span><h2>WorthIt Guides Creator</h2>
+<p>Make your own in-game guide. Add your steps, items and waypoints, see roughly how it'll look, then paste the finished guide into WorthIt Guides.</p>
+<p>No coding. You can also open a guide someone shared with you and change it.</p>
+<div class="row"><a class="btn" href="./WorthItGuides_Creator.html">Make a guide</a></div></div>
+<img class="iconbig" style="max-width:220px" src="https://images.squarespace-cdn.com/content/v1/5c0baf375417fc1b4ef0adb2/abe22703-b5aa-4c0f-9b46-5343086d56c5/WorthIt+Guides_Logo.png.png?format=750w" alt="WorthIt Guides logo"></div></section>
+<section class="room edge tools"><h2>For the tinkerers</h2>
+<p>These three turn your work into Lua, the code WoW addons are written in. If you've never opened an addon's files, you can happily skip them.</p>
+<div class="grid">
+<article class="card edge"><h3>Farm Parser</h3><p>Paste in a farm you recorded with WorthIt. Get back clean code, ready for the addon.</p><div class="row"><a class="btn" href="./WorthItParser.html">Open it</a></div></article>
+<article class="card edge"><h3>Farm Merge</h3><p>Recorded the same farm twice? This adds both runs together: loot, gold and time.</p><div class="row"><a class="btn" href="./WorthItMerge.html">Open it</a></div></article>
+<article class="card edge"><h3>Guides Parser</h3><p>Build a guide page and get the code for it, instead of typing it all out by hand.</p><div class="row"><a class="btn" href="./WorthItGuidesParser.html">Open it</a></div></article>
+</div></section>
+<section class="room edge"><h2>Need the addons first?</h2>
+<p>They're free too. And if one of these tools breaks, tell us on Discord and we'll fix it.</p>
+<div class="row"><a class="btn" href="https://dalaggstudios.com/wow-addons" target="_blank" rel="noopener noreferrer">Get the addons</a><a class="btn alt" href="https://discord.gg/uUup6dVGVV" target="_blank" rel="noopener noreferrer">Join the Discord</a></div></section>
 </main>
-<footer><div class="wrap foot"><span><strong>DalaGG Studios</strong> · Made for the WorthIt community</span><span>Free tools for World of Warcraft players</span></div></footer>
+<footer class="foot edge"><img src="https://images.squarespace-cdn.com/content/5c0baf375417fc1b4ef0adb2/e33b75ce-b563-471e-ac47-857b3c953771/DalaGG+Studios+Cartoon+Wordmark.png?format=500w" alt="DalaGG Studios"><div><a href="https://dalaggstudios.com/studio-home">Home</a><a href="https://dalaggstudios.com/our-games">Games</a><a href="https://dalaggstudios.com/our-books">Books</a><a href="https://dalaggstudios.com/wow-addons">Addons</a><a href="https://www.youtube.com/@DalaGG" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://discord.gg/uUup6dVGVV" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.patreon.com/dalagg" target="_blank" rel="noopener noreferrer">Patreon</a></div>
+<p>© DalaGG Studios. Made for players, readers and people who punch biscuits.</p></footer>
+</div>
 </body>
 </html>
